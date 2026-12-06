@@ -1,0 +1,23 @@
+{
+  "geode": "4.0.0",
+  "gd": "2.2074",
+  "id": "tuusuario.fps-boost",
+  "name": "FPS Boost",
+  "version": "1.0.0",
+  "developer": "TuNombre",
+  "description": "Optimización visual ligera: oculta partículas y reduce brillos para mejorar el rendimiento.",
+  "settings": {
+    "hide-particles": {
+      "name": "Ocultar partículas",
+      "description": "Desactiva efectos de partículas.",
+      "type": "bool",
+      "default": true
+    },
+    "reduce-glow": {
+      "name": "Reducir brillos",
+      "description": "Baja la intensidad de los efectos luminosos.",
+      "type": "bool",
+      "default": false
+    }
+  }
+}

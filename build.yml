@@ -1,0 +1,42 @@
+name: Build Geode Mod
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Install Geode CLI
+        run: |
+          curl -L https://github.com/geode-sdk/cli/releases/latest/download/geode-cli-linux.zip -o geode-cli.zip
+          unzip geode-cli.zip
+          chmod +x geode
+          sudo mv geode /usr/local/bin/
+
+      - name: Install SDK and Android binaries
+        run: |
+          geode sdk install
+          geode sdk install-binaries -p android64
+          geode sdk install-binaries -p android32
+
+      - name: Build Android 64
+        run: geode build -p android64
+
+      - name: Build Android 32
+        run: geode build -p android32
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FPSBoost-Android
+          path: |
+            build-android64/*.geode
+            build-android32/*.geode

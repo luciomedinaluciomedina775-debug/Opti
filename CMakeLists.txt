@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.21)
+project(FPSBoost VERSION 1.0.0 LANGUAGES C CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+add_library(${PROJECT_NAME} SHARED src/main.cpp)
+target_include_directories(${PROJECT_NAME} PRIVATE ${GEODE_SDK}/include ${GEODE_SDK}/bindings/include)
+add_dependencies(${PROJECT_NAME} geode-sdk)
+target_link_libraries(${PROJECT_NAME} geode-sdk)
